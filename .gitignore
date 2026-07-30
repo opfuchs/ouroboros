@@ -1,0 +1,42 @@
+# --- macOS ---
+.DS_Store
+
+# --- Rust ---
+target/
+**/*.rs.bk
+# Cargo.lock IS committed: this workspace produces binaries.
+
+# --- WASM build output ---
+pkg/
+crates/stgraph-wasm/pkg/
+
+# --- Node / TypeScript ---
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+.pnpm-store/
+
+# --- Python bindings ---
+__pycache__/
+*.egg-info/
+.venv/
+*.so
+
+# --- M0 oracle: Java build artifacts ---
+# The instrumented build is generated from the pinned upstream tree, which
+# lives OUTSIDE this repo (see scripts/fetch-upstream.sh). Only our harness
+# sources and patches are tracked; nothing compiled is.
+oracle/build/
+oracle/work/
+*.class
+.gradle/
+
+# --- editors ---
+.idea/
+.vscode/
+*.swp
+
+# --- local env ---
+.env
+.env.local
